@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amina - Premium Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+<body>
+
+<!-- 1-SAHIFA: KIRISH -->
+<div id="login-page" class="page-wrapper">
+    <div class="arabic-container">
+        <div class="arabic-quote">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="arabic-translation">Mehribon va rahmli Allohning nomi ila boshlayman</div>
+    </div>
+
+    <!-- Harflar bittalab, aylanib tushishi uchun alohida yozildi -->
+    <h1 class="glow-title" id="animated-title">
+        <span style="--i:1">A</span>
+        <span style="--i:2">M</span>
+        <span style="--i:3">I</span>
+        <span style="--i:4">N</span>
+        <span style="--i:5">A</span>
+    </h1>
+
+    <p class="subtitle">MashaAllah • Har bir xotiraning o'z hikoyasi bor...</p>
+    <button id="initial-start-btn" class="glow-btn">KIRISH</button>
+
+    <!-- Parol Modali -->
+    <div id="password-modal" class="modal hidden">
+        <div class="modal-content">
+            <button id="close-modal-btn" class="close-btn">&times;</button>
+            <div class="lock-icon"><i class="fas fa-shield-alt"></i></div>
+            <label>MAXFIY KODNI KIRITING</label>
+            <label for="password-input"></label><input type="password" id="password-input" placeholder="••••••">
+            <button id="submit-auth-btn" class="glow-btn sm">TASDIQLASH</button>
+            <span class="hint-text">Faqat maxsus ruxsatnomaga ega foydalanuvchilar uchun</span>
+        </div>
+    </div>
+</div>
+
+<!-- 2-SAHIFA: ASOSIY PANEL -->
+<div id="dashboard-page" class="dashboard-wrapper hidden">
+
+    <!-- Yon menyu paneli -->
+    <aside class="sidebar">
+        <div class="logo">AMINA</div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" id="nav-home"><i class="fas fa-th-large"></i> Bosh sahifa</a>
+            <a href="#" class="nav-item" id="nav-rasmlar"><i class="fas fa-images"></i> Rasmlar</a>
+            <a href="#" class="nav-item" id="nav-sayohatlar"><i class="fas fa-compass"></i> Sayohatlar</a>
+            <a href="#" class="nav-item" id="nav-oila"><i class="fas fa-heart"></i> Oila</a>
+            <a href="#" class="nav-item" id="nav-qiziqishlar"><i class="fas fa-star"></i> Qiziqishlar</a>
+            <a href="#" class="nav-item" id="nav-musiqalar"><i class="fas fa-music"></i> Musiqalar</a>
+            <a href="#" class="nav-item" id="nav-videolar"><i class="fas fa-film"></i> Videolar</a>
+            <a href="#" class="nav-item" id="nav-xotiralar"><i class="fas fa-feather-alt"></i> Xotiralar</a>
+        </nav>
+        <div class="sidebar-footer">
+            <i class="fas fa-adjust"></i>
+            <i class="fas fa-sliders-h"></i>
+            <i class="fas fa-power-off" id="logout-btn"></i>
+        </div>
+    </aside>
+
+    <!-- O'ng tomondagi asosiy kontent -->
+    <main class="main-content">
+        <header class="content-header">
+            <div class="welcome-text">
+                <h2>Amina's Personal Space ✨</h2>
+                <p>Xush kelibsiz! Tizim to'liq ishchi holatda.</p>
+            </div>
+            <div class="date-time">
+                <span id="current-time">00:00</span>
+                <span id="current-date">01 Yanvar, 2026</span>
+            </div>
+        </header>
+
+        <!-- BOSH DIZAYN (KARTALAR GRIDI) -->
+        <div id="main-grid-view">
+            <section class="cards-grid">
+                <!-- 1. Rasmlar -->
+                <div class="card" id="card-rasmlar" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.75)), url('https://unsplash.com');">
+                    <div class="card-icon"><i class="fas fa-images"></i></div>
+                    <h3>Rasmlar</h3>
+                    <p>Tiniq va go'zal lahzalar albomi</p>
+                </div>
+
+                <!-- 2. Sayohatlar -->
+                <div class="card" id="card-sayohatlar" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.75)), url('https://unsplash.com');">
+                    <div class="card-icon"><i class="fas fa-compass"></i></div>
+                    <h3>Sayohatlar</h3>
+                    <p>Dunyo bo'ylab unutilmas izlar</p>
+                </div>
+
+                <!-- 3. Oila -->
+                <div class="card" id="card-oila" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.75)), url('https://unsplash.com');">
+                    <div class="card-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Oila</h3>
+                    <p>Eng qadrli va yaqin insonlar</p>
+                </div>
+
+                <!-- 4. Qiziqishlar -->
+                <div class="card" id="card-qiziqishlar" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.75)), url('https://unsplash.com');">
+                    <div class="card-icon"><i class="fas fa-star"></i></div>
+                    <h3>Qiziqishlar</h3>
+                    <p>Ilhomlantiruvchi mashg'ulotlar</p>
+                </div>
+
+                <!-- 5. Musiqalar -->
+                <div class="card" id="card-musiqalar" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.75)), url('https://unsplash.com');">
+                    <div class="card-icon"><i class="fas fa-music"></i></div>
+                    <h3>Musiqalar</h3>
+                    <p>Ruhni orom oldiruvchi sado</p>
+                </div>
+
+                <!-- 6. Videolar -->
+                <div class="card" id="card-videolar" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.75)), url('https://unsplash.com');">
+                    <div class="card-icon"><i class="fas fa-film"></i></div>
+                    <h3>Videolar</h3>
+                    <p>Jonli xotiralar tasmada</p>
+                </div>
+
+                <!-- 7. Xotiralar -->
+                <div class="card" id="card-xotiralar" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.75)), url('https://unsplash.com');">
+                    <div class="card-icon"><i class="fas fa-feather-alt"></i></div>
+                    <h3>Xotiralar</h3>
+                    <p>Qalbdagi maktub va qaydlar</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- DINAMIK ICHKI SAHIFALAR -->
+        <div id="dynamic-content-view" class="hidden">
+            <button class="back-btn" id="global-back-btn"><i class="fas fa-arrow-left"></i> Orqaga</button>
+            <h2 id="inner-section-title" class="inner-title">Sarlavha</h2>
+            <div id="inner-section-body"></div>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

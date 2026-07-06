@@ -1,0 +1,130 @@
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body { background-color: #060709; color: #f1f3f5; overflow-x: hidden; }
+.hidden { display: none !important; }
+
+/* 🎬 HARFLAR TEPADAN AYLANIB TUSHISH ANIMATSIYASI */
+@keyframes letterDrop {
+    0% { transform: translateY(-150px) rotate(-360deg); opacity: 0; filter: blur(10px); }
+    100% { transform: translateY(0) rotate(0deg); opacity: 1; filter: blur(0); }
+}
+
+.glow-title {
+    display: flex; justify-content: center; align-items: center;
+    font-size: clamp(3.5rem, 12vw, 7.5rem); font-weight: 200; letter-spacing: 15px;
+    color: #ffffff; text-shadow: 0 0 20px rgba(255,255,255,0.4), 0 0 40px rgba(0,149,255,0.4);
+    margin-bottom: 15px; text-align: center;
+}
+
+.glow-title span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(-150px);
+    animation: letterDrop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    /* Har bir harf kechikib tushishi uchun */
+    animation-delay: calc(var(--i) * 0.2s);
+}
+
+/* KIRISH SAHIFASI */
+.page-wrapper {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 20px;
+    background: radial-gradient(circle at center, #0f141c 0%, #050608 100%);
+}
+.arabic-container { text-align: center; margin-bottom: 30px; }
+.arabic-quote { font-size: clamp(22px, 5vw, 32px); color: #ffffff; text-shadow: 0 0 15px rgba(255,255,255,0.6); font-family: 'Times New Roman', serif; margin-bottom: 8px; }
+.arabic-translation { font-size: clamp(11px, 2.5vw, 14px); color: #8492a6; font-style: italic; }
+.subtitle { font-size: clamp(11px, 2.5vw, 13px); letter-spacing: 4px; color: #9aa5b5; margin-bottom: 50px; text-align: center; }
+
+.glow-btn {
+    background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #ffffff;
+    padding: 14px 75px; font-size: 13px; letter-spacing: 4px; border-radius: 30px;
+    cursor: pointer; box-shadow: 0 0 15px rgba(255,255,255,0.05); transition: all 0.4s ease;
+}
+.glow-btn:hover { background: #ffffff; color: #000000; box-shadow: 0 0 30px rgba(255,255,255,0.6), 0 0 15px rgba(0,149,255,0.4); border-color: #ffffff; }
+.glow-btn.sm { padding: 12px; width: 100%; border-radius: 10px; font-size: 12px; }
+
+/* MODAL */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(4,5,7,0.95); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; backdrop-filter: blur(10px); }
+.modal-content { background: #0c0f14; border: 1px solid rgba(255,255,255,0.1); padding: 45px 40px; border-radius: 24px; text-align: center; position: relative; max-width: 390px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+.close-btn { position: absolute; top: 15px; right: 20px; background: none; border: none; color: #475569; font-size: 28px; cursor: pointer; transition: 0.2s; }
+.close-btn:hover { color: #fff; }
+.lock-icon { font-size: 32px; color: #0095ff; text-shadow: 0 0 15px rgba(0,149,255,0.5); margin-bottom: 20px; }
+label { display: block; font-size: 11px; letter-spacing: 3px; color: #94a3b8; margin-bottom: 20px; }
+input[type="password"] { width: 100%; background: #131720; border: 1px solid #1e293b; padding: 14px; color: #fff; border-radius: 10px; text-align: center; margin-bottom: 25px; outline: none; font-size: 18px; letter-spacing: 6px; }
+input[type="password"]:focus { border-color: #0095ff; box-shadow: 0 0 15px rgba(0,149,255,0.2); }
+.hint-text { display: block; font-size: 10px; color: #475569; }
+
+/* DASHBOARD STRUCTURE */
+.dashboard-wrapper { display: flex; min-height: 100vh; background-color: #060709; }
+.sidebar { width: 260px; background-color: #090c10; border-right: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; padding: 35px 20px; shrink: 0; }
+.sidebar .logo { font-size: 24px; letter-spacing: 8px; color: #ffffff; text-align: center; margin-bottom: 45px; font-weight: 200; }
+.nav-menu { display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+.nav-item { color: #64748b; text-decoration: none; padding: 13px 18px; border-radius: 12px; font-size: 14px; display: flex; align-items: center; gap: 15px; transition: all 0.3s; }
+.nav-item i { font-size: 16px; width: 20px; text-align: center; }
+.nav-item:hover, .nav-item.active { color: #ffffff; background: rgba(255,255,255,0.04); border-left: 3px solid #0095ff; padding-left: 15px; }
+.sidebar-footer { display: flex; justify-content: space-around; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06); color: #334155; }
+.sidebar-footer i { cursor: pointer; transition: 0.2s; }
+.sidebar-footer i:hover { color: #ffffff; }
+
+/* MAIN CONTENT */
+.main-content { flex-grow: 1; padding: 45px; background: radial-gradient(circle at top right, #0e131f 0%, #060709 100%); overflow-y: auto; }
+.content-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 45px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 25px; gap: 20px; }
+.welcome-text h2 { font-size: 28px; color: #ffffff; margin-bottom: 6px; font-weight: 300; }
+.welcome-text p { color: #64748b; font-size: 14px; }
+#current-time { display: block; font-size: 26px; color: #ffffff; font-weight: 300; text-align: right; }
+#current-date { font-size: 12px; color: #475569; white-space: nowrap; }
+
+/* RESPONSIVE GRID KARTALARI */
+.cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.card { height: 220px; border-radius: 20px; background-size: cover; background-position: center; border: 1px solid rgba(255,255,255,0.05); padding: 30px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); position: relative; overflow: hidden; }
+.card:hover { transform: translateY(-8px); border-color: rgba(0,149,255,0.4); box-shadow: 0 15px 35px rgba(0,149,255,0.15); }
+.card-icon { font-size: 20px; color: #ffffff; margin-bottom: auto; background: rgba(15,20,30,0.6); width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px); }
+.card h3 { font-size: 20px; color: #ffffff; margin-bottom: 6px; font-weight: 400; }
+.card p { font-size: 13px; color: #94a3b8; }
+
+/* ICHKI SAHIFALAR STILI */
+.back-btn { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; padding: 10px 22px; border-radius: 20px; cursor: pointer; transition: 0.3s; margin-bottom: 30px; font-size: 13px; }
+.back-btn:hover { background: #ffffff; color: #000000; border-color: #ffffff; }
+.inner-title { font-size: 28px; color: #ffffff; margin-bottom: 35px; font-weight: 300; }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 25px; }
+.gallery-item { border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); height: 180px; background-color: #121620; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s ease; }
+.gallery-item img:hover { transform: scale(1.06); }
+
+.list-container { display: flex; flex-direction: column; gap: 15px; max-width: 750px; }
+.list-item { background: #0c1017; border: 1px solid rgba(255,255,255,0.05); padding: 18px 24px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; }
+.list-item-left { display: flex; align-items: center; gap: 18px; color: #ffffff; font-size: 15px; }
+.list-item i { color: #0095ff; font-size: 18px; }
+
+.media-track { background: #0c1017; border: 1px solid rgba(255,255,255,0.05); padding: 15px 25px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; max-width: 750px; margin-bottom: 10px; }
+.track-info { display: flex; align-items: center; gap: 20px; }
+.track-info i { font-size: 20px; color: #0095ff; }
+audio { height: 32px; filter: invert(1); opacity: 0.8; }
+
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+.video-item { background: #0c1017; border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; overflow: hidden; }
+video { width: 100%; display: block; background: #000; }
+.video-desc { padding: 15px; font-size: 14px; color: #ffffff; text-align: center; }
+
+.letter-box { background: #0c1017; border: 1px solid rgba(255,255,255,0.06); padding: 35px; border-radius: 20px; max-width: 800px; line-height: 1.9; color: #cbd5e1; font-size: 16px; }
+
+@media (max-width: 1200px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+    .dashboard-wrapper { flex-direction: column; }
+    .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 20px; }
+    .sidebar .logo { margin-bottom: 20px; }
+    .nav-menu { flex-direction: row; overflow-x: auto; padding-bottom: 8px; gap: 5px; }
+    .nav-item { white-space: nowrap; padding: 10px 16px; border-radius: 8px; }
+    .nav-item:hover, .nav-item.active { border-left: none; border-bottom: 3px solid #0095ff; }
+    .sidebar-footer { display: none; }
+    .main-content { padding: 24px; }
+    .content-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    #current-time { text-align: left; }
+    .cards-grid { grid-template-columns: 1fr; gap: 20px; }
+    .card { height: 190px; }
+}
